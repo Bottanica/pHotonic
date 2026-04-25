@@ -1,0 +1,16 @@
+default_fqbn: rp2040:rp2040:rpipicow
+
+profiles:
+  pHotonic:
+    fqbn: rp2040:rp2040:rpipicow
+    platforms:
+      - platform: rp2040:rp2040
+        platform_index_url: https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+    libraries:
+      # RGB colour sensor (TCS34725 – change to APDS9960 if that sensor is chosen)
+      - name: Adafruit TCS34725
+      # OLED display (SSD1306, 128×64, I2C)
+      - name: Adafruit SSD1306
+      - name: Adafruit GFX Library
+      # SD card storage
+      - name: SD

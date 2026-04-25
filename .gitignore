@@ -44,13 +44,14 @@ build/
 Build/
 build-*/
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+# Arduino CLI build output
+build/
+
+# arduino-cli config (local overrides)
+arduino-cli.yaml
+
+# VS Code Arduino extension
+.vscode/
 
 # Temporary files
 *.tmp
