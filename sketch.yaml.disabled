@@ -1,0 +1,13 @@
+default_fqbn: rp2040:rp2040:rpipicow
+
+# Libraries are installed globally by scripts/setup.sh.
+# Add any new library here so setup.sh picks it up automatically.
+libraries:
+  # RGB colour sensor (both supported — only one should be wired at a time)
+  - name: Adafruit TCS34725
+  - name: Adafruit APDS9960 Library
+  # OLED display (SSD1306, 128×64, I2C)
+  - name: Adafruit SSD1306
+  - name: Adafruit GFX Library
+  # SD card storage
+  - name: SD

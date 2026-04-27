@@ -46,6 +46,7 @@ build-*/
 
 # Arduino CLI build output
 build/
+compile_commands.json
 
 # arduino-cli config (local overrides)
 arduino-cli.yaml
