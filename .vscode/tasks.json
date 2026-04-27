@@ -1,0 +1,192 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Arduino: Build",
+            "type": "shell",
+            "command": "arduino-cli",
+            "args": [
+                "compile",
+                "--fqbn", "rp2040:rp2040:rpipicow",
+                "--build-path", "${workspaceFolder}/build",
+                "${workspaceFolder}"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Arduino: Build + Upload",
+            "detail": "Compiles then uploads. Change port in .vscode/arduino.json if needed (default /dev/ttyACM0).",
+            "type": "shell",
+            "command": "${workspaceFolder}/scripts/upload.sh",
+            "args": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Arduino: Build + Upload (BOOTSEL)",
+            "detail": "Hold BOOTSEL, plug in Pico, then run this. Compiles and copies UF2.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "set -e; echo '── Build ──────────────────────'; arduino-cli compile --fqbn rp2040:rp2040:rpipicow --build-path '${workspaceFolder}/build' '${workspaceFolder}'; echo '── Flash UF2 ──────────────────'; UF2=$(ls '${workspaceFolder}/build/'*.uf2 2>/dev/null | head -1); DEST=/media/$USER/RPI-RP2; [ -d \"$DEST\" ] || { echo 'Pico not found. Hold BOOTSEL, plug in USB.'; exit 1; }; cp \"$UF2\" \"$DEST/\" && echo 'Done!'"
+            ],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Arduino: Serial Monitor",
+            "detail": "Opens the serial monitor. Port and baud read from .vscode/arduino.json.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "PORT=$(python3 -c \"import json; d=json.load(open('${workspaceFolder}/.vscode/arduino.json')); print(d['port'])\"); BAUD=$(python3 -c \"import json; d=json.load(open('${workspaceFolder}/.vscode/arduino.json')); print(d['monitorPortSettings']['baudRate'])\"); arduino-cli monitor --port \"$PORT\" --config baudrate=\"$BAUD\""
+            ],
+            "group": "test",
+            "isBackground": true,
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Arduino: Generate IntelliSense DB",
+            "detail": "Produces build/compile_commands.json for IntelliSense. Run once after cloning.",
+            "type": "shell",
+            "command": "arduino-cli",
+            "args": [
+                "compile",
+                "--fqbn", "rp2040:rp2040:rpipicow",
+                "--build-path", "${workspaceFolder}/build",
+                "--only-compilation-database",
+                "${workspaceFolder}"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
+        {
+            "label": "Arduino: Upload (serial)",
+            "detail": "Builds then uploads over serial. Port and baud are read from .vscode/arduino.json.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "PORT=$(python3 -c \"import json; d=json.load(open('${workspaceFolder}/.vscode/arduino.json')); print(d['port'])\"); arduino-cli upload --fqbn rp2040:rp2040:rpipicow --port \"$PORT\" --build-path '${workspaceFolder}/build' '${workspaceFolder}'"
+            ],
+            "dependsOn": "Arduino: Build",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "clear": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Arduino: Serial Monitor",
+            "detail": "Opens the serial monitor. Port and baud are read from .vscode/arduino.json.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "PORT=$(python3 -c \"import json; d=json.load(open('${workspaceFolder}/.vscode/arduino.json')); print(d['port'])\"); BAUD=$(python3 -c \"import json; d=json.load(open('${workspaceFolder}/.vscode/arduino.json')); print(d['monitorPortSettings']['baudRate'])\"); arduino-cli monitor --port \"$PORT\" --config baudrate=\"$BAUD\""
+            ],
+            "group": "build",
+            "isBackground": true,
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Arduino: Generate IntelliSense DB",
+            "detail": "Produces build/compile_commands.json for IntelliSense without fully compiling. Run once after cloning or changing libraries.",
+            "type": "shell",
+            "command": "arduino-cli",
+            "args": [
+                "compile",
+                "--fqbn", "rp2040:rp2040:rpipicow",
+                "--build-path", "${workspaceFolder}/build",
+                "--only-compilation-database",
+                "${workspaceFolder}"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Arduino: Upload (BOOTSEL / UF2 drag-drop)",
+            "detail": "Builds then copies the .uf2 to the Pico mounted in BOOTSEL mode.",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "UF2=$(ls '${workspaceFolder}/build/'*.uf2 2>/dev/null | head -1); [ -z \"$UF2\" ] && { echo 'No .uf2 found — run Build first'; exit 1; }; DEST=/media/$USER/RPI-RP2; [ -d \"$DEST\" ] || { echo 'Pico not found in BOOTSEL mode. Hold BOOTSEL, plug in USB, then retry.'; exit 1; }; cp \"$UF2\" \"$DEST/\" && echo 'Uploaded!'"
+            ],
+            "dependsOn": "Arduino: Build",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "clear": false
+            },
+            "problemMatcher": []
+        }
+    ]
+}

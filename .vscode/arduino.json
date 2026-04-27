@@ -1,0 +1,17 @@
+{
+  "fqbn": "rp2040:rp2040:rpipicow",
+  "port": "",
+  "output": "build",
+  "sketch": "pHotonic.ino",
+  "programmer": "",
+  "useProgrammer": false,
+  "monitorPortSettings": {
+    "baudRate": 115200,
+    "lineEnding": "\r\n",
+    "dataBits": 8,
+    "parity": "none",
+    "stopBits": "one"
+  },
+  "optimize_for_debug": false,
+  "configuration": ""
+}

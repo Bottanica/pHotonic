@@ -51,8 +51,9 @@ compile_commands.json
 # arduino-cli config (local overrides)
 arduino-cli.yaml
 
-# VS Code Arduino extension
-.vscode/
+# VS Code — ignore user-specific settings, track shared config
+.vscode/settings.json
+.vscode/*.log
 
 # Temporary files
 *.tmp
